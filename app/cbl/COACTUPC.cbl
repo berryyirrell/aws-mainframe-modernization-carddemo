@@ -2627,7 +2627,7 @@
                   IF CDEMO-FROM-TRANID    EQUAL LOW-VALUES
                   OR CDEMO-FROM-TRANID    EQUAL SPACES
                      MOVE ZEROES       TO CDEMO-ACCT-ID
-                                          CDEMO-CARD-NUM
+                     MOVE SPACES       TO CDEMO-CARD-NUM
                      MOVE LOW-VALUES   TO CDEMO-ACCT-STATUS
                   END-IF
               WHEN OTHER

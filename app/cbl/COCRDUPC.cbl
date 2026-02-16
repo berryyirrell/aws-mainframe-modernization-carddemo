@@ -488,7 +488,7 @@
                    SET FLG-ACCTFILTER-ISVALID  TO TRUE                          
                    SET FLG-CARDFILTER-ISVALID  TO TRUE                          
                    MOVE CDEMO-ACCT-ID       TO CC-ACCT-ID-N                     
-                   MOVE CDEMO-CARD-NUM      TO CC-CARD-NUM-N                    
+                   MOVE CDEMO-CARD-NUM      TO CC-CARD-NUM                      
                    PERFORM 9000-READ-DATA                                       
                       THRU 9000-READ-DATA-EXIT                                  
                    SET CCUP-SHOW-DETAILS TO TRUE                                
@@ -774,29 +774,14 @@
                  SET WS-PROMPT-FOR-CARD TO TRUE                                 
               END-IF                                                            
                                                                                 
-              MOVE ZEROES        TO CDEMO-CARD-NUM                              
-                                   CCUP-NEW-CARDID                              
+              MOVE SPACES        TO CDEMO-CARD-NUM                              
+              MOVE SPACES        TO CCUP-NEW-CARDID                              
               GO TO  1220-EDIT-CARD-EXIT                                        
            END-IF                                                               
       *                                                                         
-      *    Not numeric                                                          
-      *    Not 16 characters                                                    
-           IF CC-CARD-NUM  IS NOT NUMERIC                                       
-              SET INPUT-ERROR TO TRUE                                           
-              SET FLG-CARDFILTER-NOT-OK TO TRUE                                 
-              IF WS-RETURN-MSG-OFF                                              
-                 MOVE                                                           
-              'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'            
-                                 TO WS-RETURN-MSG                               
-              END-IF                                                            
-              MOVE ZERO          TO CDEMO-CARD-NUM                              
-              MOVE LOW-VALUES    TO CCUP-NEW-CARDID                             
-              GO TO 1220-EDIT-CARD-EXIT                                         
-           ELSE                                                                 
-              MOVE CC-CARD-NUM-N TO CDEMO-CARD-NUM                              
+              MOVE CC-CARD-NUM   TO CDEMO-CARD-NUM                              
               MOVE CC-CARD-NUM   TO CCUP-NEW-CARDID                             
-              SET FLG-CARDFILTER-ISVALID TO TRUE                                
-           END-IF                                                               
+              SET FLG-CARDFILTER-ISVALID TO TRUE                                                                                               
            .                                                                    
                                                                                 
        1220-EDIT-CARD-EXIT.                                                     
