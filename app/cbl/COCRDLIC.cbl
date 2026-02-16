@@ -858,7 +858,7 @@
                   WHEN FLG-CARDFILTER-NOT-OK                                    
                      MOVE CC-CARD-NUM  TO CARDSIDO OF CCRDLIAO                  
                      MOVE DFHBMFSE     TO CARDSIDA OF CCRDLIAI                  
-                  WHEN CDEMO-CARD-NUM = 0                                       
+                  WHEN CDEMO-CARD-NUM = SPACES                                  
                      MOVE LOW-VALUES   TO CARDSIDO OF CCRDLIAO                  
                   WHEN OTHER                                                    
                     MOVE CDEMO-CARD-NUM                                         
@@ -1043,27 +1043,12 @@
            OR CC-CARD-NUM   EQUAL SPACES                                        
            OR CC-CARD-NUM-N EQUAL ZEROS                                         
               SET FLG-CARDFILTER-BLANK  TO TRUE                                 
-              MOVE ZEROES       TO CDEMO-CARD-NUM                               
+              MOVE SPACES       TO CDEMO-CARD-NUM                               
               GO TO  2220-EDIT-CARD-EXIT                                        
            END-IF                                                               
       *                                                                         
-      *    Not numeric                                                          
-      *    Not 16 characters                                                    
-           IF CC-CARD-NUM  IS NOT NUMERIC                                       
-              SET INPUT-ERROR TO TRUE                                           
-              SET FLG-CARDFILTER-NOT-OK TO TRUE                                 
-              SET FLG-PROTECT-SELECT-ROWS-YES TO TRUE                           
-              IF WS-ERROR-MSG-OFF                                               
-                 MOVE                                                           
-              'CARD ID FILTER,IF SUPPLIED MUST BE A 16 DIGIT NUMBER'            
-                              TO WS-ERROR-MSG                                   
-              END-IF                                                            
-              MOVE ZERO       TO CDEMO-CARD-NUM                                 
-              GO TO 2220-EDIT-CARD-EXIT                                         
-           ELSE                                                                 
-              MOVE CC-CARD-NUM-N TO CDEMO-CARD-NUM                              
-              SET FLG-CARDFILTER-ISVALID TO TRUE                                
-           END-IF                                                               
+              MOVE CC-CARD-NUM TO CDEMO-CARD-NUM                                 
+              SET FLG-CARDFILTER-ISVALID TO TRUE                                                                                               
            .                                                                    
                                                                                 
        2220-EDIT-CARD-EXIT.                                                     
