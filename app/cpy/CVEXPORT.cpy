@@ -73,7 +73,7 @@
                10  EXP-TRAN-MERCHANT-NAME          PIC X(50).
                10  EXP-TRAN-MERCHANT-CITY          PIC X(50).
                10  EXP-TRAN-MERCHANT-ZIP           PIC X(10).
-               10  EXP-TRAN-CARD-NUM               PIC X(16).
+               10  EXP-TRAN-CARD-NUM               PIC X(18).
                10  EXP-TRAN-ORIG-TS                PIC X(26).
                10  EXP-TRAN-PROC-TS                PIC X(26).
                10  FILLER                          PIC X(140).
@@ -82,7 +82,7 @@
       * Card Cross-Reference Structure - From CVACT03Y.cpy
       ******************************************************************
            05  EXPORT-CARD-XREF-DATA REDEFINES EXPORT-RECORD-DATA.
-               10  EXP-XREF-CARD-NUM               PIC X(16).
+               10  EXP-XREF-CARD-NUM               PIC X(18).
                10  EXP-XREF-CUST-ID                PIC 9(09).
                10  EXP-XREF-ACCT-ID                PIC 9(11) COMP.
                10  FILLER                          PIC X(427).
@@ -91,7 +91,7 @@
       * Card Record Structure - From CVACT02Y.cpy
       ******************************************************************
            05  EXPORT-CARD-DATA REDEFINES EXPORT-RECORD-DATA.
-               10  EXP-CARD-NUM                    PIC X(16).
+               10  EXP-CARD-NUM                    PIC X(18).
                10  EXP-CARD-ACCT-ID                PIC 9(11) COMP.
                10  EXP-CARD-CVV-CD                 PIC 9(03) COMP.
                10  EXP-CARD-EMBOSSED-NAME          PIC X(50).
