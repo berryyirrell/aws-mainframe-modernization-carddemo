@@ -1,5 +1,6 @@
 package com.cardemo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -19,6 +20,7 @@ public class UserSecurity {
     @Column(name = "usr_lname", length = 20)
     private String usrLastName;
 
+    @JsonIgnore
     @Column(name = "usr_pwd", length = 8)
     private String usrPassword;
 
