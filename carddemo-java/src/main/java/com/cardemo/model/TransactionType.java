@@ -1,0 +1,37 @@
+package com.cardemo.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "transaction_types")
+public class TransactionType {
+
+    @Id
+    @Column(name = "tran_type_cd", length = 2, nullable = false)
+    private String tranTypeCd;
+
+    @Column(name = "tran_type_desc", length = 50)
+    private String tranTypeDesc;
+
+    public TransactionType() {
+    }
+
+    public String getTranTypeCd() {
+        return tranTypeCd;
+    }
+
+    public void setTranTypeCd(String tranTypeCd) {
+        this.tranTypeCd = tranTypeCd;
+    }
+
+    public String getTranTypeDesc() {
+        return tranTypeDesc;
+    }
+
+    public void setTranTypeDesc(String tranTypeDesc) {
+        this.tranTypeDesc = tranTypeDesc;
+    }
+}
